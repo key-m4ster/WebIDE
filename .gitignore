@@ -1,0 +1,6 @@
+backend/node_modules/
+backend/.access-token
+backend/.env
+backend/workspace/*
+backend/!workspace/.gitkeep
+**/.DS_Store

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>WebIDE</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@monaco-editor/loader@1.7.0/lib/umd/monaco-loader.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">⌘</span><span>Web IDE</span></div>
+    <div class="connection-controls">
+      <span id="connectionDot" class="connection-dot"></span>
+      <!-- <select id="connectionMode" aria-label="Connection type">
+        <option value="local">Local</option>
+        <option value="remote">Remote</option>
+      </select> -->
+      <input id="serverUrl" class="server-url" value="ws://127.0.0.1:3000" spellcheck="false" aria-label="WebSocket URL">
+      <input id="accessToken" class="token-input" type="password" placeholder="Access token" autocomplete="off" aria-label="Access token">
+      <button id="connectBtn" class="button button-primary">Connect</button>
+    </div>
+    <div class="top-actions">
+      <button id="uploadEditorBtn" class="button" title="Save the active editor file to the server">↑ Upload editor</button>
+      <button id="uploadFilesBtn" class="button" title="Upload files to the server">＋ Upload files</button>
+      <input id="filePicker" type="file" multiple hidden>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside id="filePane" class="file-pane">
+      <div class="pane-heading"><span>EXPLORER</span><div class="pane-actions">
+        <button id="refreshBtn" class="icon-button" title="Refresh files">↻</button>
+        <button id="newFileBtn" class="icon-button" title="New file">＋</button>
+        <button id="newFolderBtn" class="icon-button" title="New folder">▰</button>
+        <button id="renameEntryBtn" class="icon-button" title="Rename">✎</button>
+        <button id="deleteEntryBtn" class="icon-button danger-button" title="Delete selected file or folder" aria-label="Delete selected file or folder" disabled>⌫</button>
+      </div></div>
+      <div class="workspace-root"><span class="chevron">⌄</span><span class="folder-icon">▰</span><span>WORKSPACE</span></div>
+      <div id="fileTree" class="file-tree">
+        <div class="empty-tree">Connect to a server to browse files.</div>
+      </div>
+      <div class="file-pane-footer"><span id="fileCount">0 items</span><span id="workspaceLabel">No workspace</span></div>
+    </aside>
+
+    <div id="splitter" class="splitter" role="separator" aria-label="Resize file explorer" aria-orientation="vertical" tabindex="0"></div>
+
+    <section class="editor-pane">
+      <div id="tabs" class="tabs"><div class="welcome-tab">Welcome</div></div>
+      <div id="editorHost" class="editor-host">
+        <div id="editorLoading" class="editor-loading">
+          <div class="loading-mark">⌘</div>
+          <div class="loading-title">Web IDE</div>
+          <div class="loading-subtitle">Connect to your backend and open a file to get started.</div>
+          <div id="monacoStatus" class="monaco-status">Loading Monaco Editor…</div>
+        </div>
+      </div>
+      <div class="statusbar">
+        <div class="status-left"><span id="languageStatus">Plain Text</span><span id="fileStatus">No file open</span></div>
+        <div class="status-right"><span id="cursorStatus">Ln 1, Col 1</span><span id="saveStatus">Ready</span></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+</body>
+</html>
