@@ -448,7 +448,7 @@
       const container = document.createElement('div'); container.id = 'monacoContainer'; $('editorHost').appendChild(container);
       state.editor = monaco.editor.create(container, {
         value: '', language: 'javascript', theme: 'vs-dark', automaticLayout: true,
-        minimap: { enabled: true }, fontSize: 13, fontFamily: 'SFMono-Regular, Menlo, Consolas, monospace',
+        minimap: { enabled: true }, fontSize: 13, fontFamily: '"JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace',
         tabSize: 2, insertSpaces: true, scrollBeyondLastLine: false, wordWrap: 'off',
         padding: { top: 12 }, roundedSelection: false, renderLineHighlight: 'all',
       });

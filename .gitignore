@@ -1,6 +1,7 @@
 backend/node_modules/
+backend/package-lock.json
 backend/.access-token
 backend/.env
 backend/workspace/*
-backend/!workspace/.gitkeep
+!backend/workspace/.gitkeep
 **/.DS_Store
