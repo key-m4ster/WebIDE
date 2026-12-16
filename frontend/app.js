@@ -238,7 +238,7 @@
       const label = document.createElement('span'); label.textContent = file.path.split('/').pop();
       const dirty = document.createElement('span'); dirty.className = 'tab-dirty'; dirty.textContent = file.model.getValue() !== file.savedValue ? '•' : '';
       const close = document.createElement('button'); close.className = 'tab-close'; close.textContent = '×'; close.title = 'Close tab';
-      close.addEventListener('click', (event) => { event.stopPropagation(); closeTab(file.path); });
+      close.addEventListener('click', (event) => { event.stopPropagation(); closeTab(file.path, false); });
       tab.append(label, dirty, close);
       tab.addEventListener('click', () => activateTab(file.path));
       tabs.appendChild(tab);
@@ -258,16 +258,18 @@
     state.selectedPath = path; state.selectedType = 'file'; $('deleteEntryBtn').disabled = false; renderTabs(); renderTree([...state.files.values()]); updateCursor();
   }
 
-  function closeTab(path) {
+  function closeTab(path, c) {
     const index = state.openFiles.findIndex((item) => item.path === path); if (index < 0) return;
     const [file] = state.openFiles.splice(index, 1);
-    if (file.model) file.model.dispose();
-    if (state.activePath === path) {
-      state.activePath = null;
-      if (state.openFiles.length) activateTab(state.openFiles[Math.max(0, index - 1)].path);
-      else { state.editor.setModel(null); $('editorLoading').style.display = 'flex'; $('fileStatus').textContent = 'No file open'; $('languageStatus').textContent = 'Plain Text'; }
+    if ((file.model.getValue() !== file.savedValue && confirm('Close unsaved tab? (all changes will be lost)')) || c) {
+      if (file.model) file.model.dispose();
+      if (state.activePath === path) {
+        state.activePath = null;
+        if (state.openFiles.length) activateTab(state.openFiles[Math.max(0, index - 1)].path);
+        else { state.editor.setModel(null); $('editorLoading').style.display = 'flex'; $('fileStatus').textContent = 'No file open'; $('languageStatus').textContent = 'Plain Text'; }
+      }
+      renderTabs();
     }
-    renderTabs();
   }
 
   function updateCursor() {
@@ -413,7 +415,7 @@
     const affectedTabs = state.openFiles
       .filter((file) => file.path === path || (isFolder && file.path.startsWith(prefix)))
       .map((file) => file.path);
-    affectedTabs.forEach(closeTab);
+    affectedTabs.forEach(tab=>closeTab(tab,true));
 
     if (state.selectedPath === path) { state.selectedPath = null; state.selectedType = null; }
     $('deleteEntryBtn').disabled = true;
@@ -500,7 +502,7 @@
   $('refreshBtn').addEventListener('click', () => send('listFiles', { path: '.' }));
   $('newFileBtn').addEventListener('click', () => createEntry('file'));
   $('newFolderBtn').addEventListener('click', () => createEntry('folder'));
-  $('renameEntryBtn').addEventListener('click', renameSelected) // TODO: add renaming capcbility
+  $('renameEntryBtn').addEventListener('click', renameSelected);
   $('deleteEntryBtn').addEventListener('click', deleteSelectedEntry);
   $('serverUrl').addEventListener('keydown', (event) => { if (event.key === 'Enter') connect(); });
   initSplitter();
