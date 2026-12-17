@@ -258,10 +258,11 @@
     state.selectedPath = path; state.selectedType = 'file'; $('deleteEntryBtn').disabled = false; renderTabs(); renderTree([...state.files.values()]); updateCursor();
   }
 
-  function closeTab(path, c) {
+  function closeTab(path, c = false) {
     const index = state.openFiles.findIndex((item) => item.path === path); if (index < 0) return;
-    const [file] = state.openFiles.splice(index, 1);
-    if ((file.model.getValue() !== file.savedValue && confirm('Close unsaved tab? (all changes will be lost)')) || c) {
+    const file = state.openFiles[index];
+    if (c || !file.model || file.model.getValue() === file.savedValue || confirm('Close unsaved tab? (all changes will be lost)')) {
+      state.openFiles.splice(index,1);
       if (file.model) file.model.dispose();
       if (state.activePath === path) {
         state.activePath = null;
