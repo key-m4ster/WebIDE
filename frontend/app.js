@@ -511,4 +511,9 @@
   // Wait for the external UMD script to finish before initializing it.
   if (document.readyState === 'complete') initMonaco();
   else window.addEventListener('load', initMonaco, { once: true });
+  window.addEventListener('beforeunload',e=>{
+    e.preventDefault();
+    e.returnValue='';
+    return;
+  })
 })();
